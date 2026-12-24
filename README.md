@@ -63,6 +63,30 @@ bash scripts/make-release.sh
 
 会在 `dist/` 生成 `AccountBook-macOS.zip` 和 `AccountBook-Windows.zip`。Windows 包依赖 `runtime/node.exe`，从源码构建时需自行从 nodejs.org 下载 Windows x64 版 Node 并把 `node.exe` 放到 `runtime/` 目录（该文件体积较大，不提交到 git）。
 
+## 发布新版本
+
+1. 修改代码并在本地运行 `node server.js` 验证。
+2. 需要升级版本号时，更新 `package.json` 的 `version` 以及 `desktop/Info.plist` 中的 `CFBundleShortVersionString` 和 `CFBundleVersion`（后者每次加 1）。
+3. 生成两个平台的安装包：
+
+```bash
+bash scripts/make-release.sh
+```
+
+会在 `dist/` 生成 `AccountBook-macOS.zip` 和 `AccountBook-Windows.zip`。
+
+4. 提交并推送代码：
+
+```bash
+git add -A
+git commit -m "feat: 更新说明"
+git push
+```
+
+5. 打开 GitHub 仓库的 Releases 页面，点击 **Draft a new release**：填写新的 Tag（例如 `v1.0.1`，发布时自动创建）、标题和说明，把 `dist/` 里的两个压缩包拖入附件区，点击 **Publish release**。
+
+提示：`data/`、`dist/`、`runtime/node.exe` 已被 `.gitignore` 忽略，不要提交账号数据或大体积运行时；在全新克隆的仓库中打包前需先按上文下载 `runtime/node.exe`。
+
 ## 数据存放
 
 - **macOS 应用 / `start.command`**：`~/Library/Application Support/AccountBook/data/`
