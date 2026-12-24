@@ -1,0 +1,13 @@
+{
+  "name": "account-book",
+  "version": "1.0.0",
+  "description": "本地运行的账号与备注记录小本：零依赖、数据保存在本机 JSON 文件中",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

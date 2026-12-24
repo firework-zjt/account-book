@@ -1,0 +1,7 @@
+node_modules/
+data/
+dist/
+.DS_Store
+*.tmp
+*.app
+/runtime/node.exe
