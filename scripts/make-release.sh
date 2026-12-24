@@ -9,8 +9,8 @@ mkdir -p "$DIST"
 
 # macOS 应用：重新构建后压缩（构建机器需要安装 Node.js）
 bash "$ROOT/desktop/build.sh"
-rm -f "$DIST/账号小本-macOS.zip"
-ditto -c -k --sequesterRsrc --keepParent "$DESKTOP/账号小本.app" "$DIST/账号小本-macOS.zip"
+rm -f "$DIST/AccountBook-macOS.zip"
+ditto -c -k --sequesterRsrc --keepParent "$DESKTOP/账号小本.app" "$DIST/AccountBook-macOS.zip"
 
 # Windows 免安装版：需要先把 Node win-x64 的 node.exe 放到 runtime/node.exe
 if [ ! -f "$ROOT/runtime/node.exe" ]; then
@@ -26,7 +26,7 @@ cp "$ROOT/server.js" "$ROOT/start.bat" "$ROOT/账号小本.vbs" "$ROOT/README.md
 cp -R "$ROOT/public" "$PKG/public"
 cp "$ROOT/runtime/node.exe" "$ROOT/runtime/LICENSE-node.txt" "$PKG/runtime/"
 
-python3 - "$STAGING" "$DIST/账号小本-Windows.zip" <<'PY'
+python3 - "$STAGING" "$DIST/AccountBook-Windows.zip" <<'PY'
 import os
 import sys
 import zipfile
@@ -44,5 +44,5 @@ with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as z:
 PY
 
 echo "已生成："
-echo "  $DIST/账号小本-macOS.zip"
-echo "  $DIST/账号小本-Windows.zip"
+echo "  $DIST/AccountBook-macOS.zip"
+echo "  $DIST/AccountBook-Windows.zip"
